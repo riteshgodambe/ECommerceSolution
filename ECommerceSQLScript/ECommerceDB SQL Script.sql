@@ -1,0 +1,42 @@
+CREATE DATABASE ECommerceDB;
+GO
+USE ECommerceDB;
+
+CREATE TABLE Users (
+    Id INT PRIMARY KEY IDENTITY,
+    Username NVARCHAR(100) NOT NULL,
+    Email NVARCHAR(200) NOT NULL,
+    Password NVARCHAR(100) NOT NULL
+);
+
+CREATE TABLE Products (
+    Id INT PRIMARY KEY IDENTITY,
+    Name NVARCHAR(200) NOT NULL,
+    Price DECIMAL(18,2) NOT NULL
+);
+
+CREATE TABLE Orders (
+    Id INT PRIMARY KEY IDENTITY,
+    UserId INT NOT NULL,
+    OrderDate datetime2 NOT NULL,
+    IsPaid BIT DEFAULT 0,
+    FOREIGN KEY (UserId) REFERENCES Users(Id)
+);
+
+CREATE TABLE OrderItems (
+    Id INT PRIMARY KEY IDENTITY,
+    OrderId INT NOT NULL,
+    ProductId INT NOT NULL,
+    Quantity INT NOT NULL,
+    FOREIGN KEY (OrderId) REFERENCES Orders(Id),
+    FOREIGN KEY (ProductId) REFERENCES Products(Id)
+);
+
+CREATE TABLE Payments (
+    Id INT PRIMARY KEY IDENTITY,
+    OrderId INT NOT NULL,
+    Amount DECIMAL(18,2) NOT NULL,
+    PaymentDate datetime2 NOT NULL,
+    Status NVARCHAR(50),
+    FOREIGN KEY (OrderId) REFERENCES Orders(Id)
+);

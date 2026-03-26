@@ -1,0 +1,25 @@
+@{
+    ViewData["Title"] = "Success";
+}
+
+<div class="container d-flex justify-content-center align-items-center" style="height: 90vh;">
+    <div class="card shadow-lg text-center p-5" style="border-radius: 15px; max-width: 500px;">
+
+        <h1 class="text-success mb-3">🎉 Success!</h1>
+
+        <p class="lead">
+            Your order has been placed and payment completed successfully.
+        </p>
+
+        <div class="mt-4">
+            <a asp-controller="Order" asp-action="PlaceOrder" class="btn btn-primary me-2">
+                🛒 Continue Shopping
+            </a>
+
+            <a asp-controller="Account" asp-action="Logout" class="btn btn-outline-danger">
+                Logout
+            </a>
+        </div>
+
+    </div>
+</div>

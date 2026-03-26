@@ -1,0 +1,34 @@
+@{
+    ViewData["Title"] = "Payment";
+}
+
+<div class="container d-flex justify-content-center align-items-center" style="height: 90vh;">
+    <div class="card shadow-lg p-4" style="width: 400px; border-radius: 15px;">
+
+        <h3 class="text-center mb-4">💳 Payment</h3>
+
+        <form asp-action="Payment" method="post">
+            <input type="hidden" name="OrderId" value="@ViewBag.OrderId" />
+
+            <div class="mb-3">
+                <label class="form-label">Amount</label>
+                <input type="number" name="Amount" class="form-control" placeholder="Enter amount" required />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Payment Status</label>
+                <select name="Status" class="form-select">
+                    <option value="Paid">Paid</option>
+                    <option value="Pending">Pending</option>
+                </select>
+            </div>
+
+            <div class="d-grid">
+                <button type="submit" class="btn btn-success btn-lg">
+                    Pay Now
+                </button>
+            </div>
+        </form>
+
+    </div>
+</div>
